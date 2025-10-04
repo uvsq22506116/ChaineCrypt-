@@ -28,35 +28,51 @@ Il pourra éventuellement être nécessaire de [configurer le proxy](http://mave
 À chaque étape, validez vos modifications avec `git` et si nécessaire, exécutez le cycle maven adapté pour vérifier vos manipulations.
 
 1.  Quelles conventions utilise Maven pour l’arborescence des répertoires ?
-    > RÉPONDRE ICI
+    > Maven suit une arborescence standardisée pour organiser le code source, les ressources et les fichiers de configuration.
 1.  Examinez le projet Maven ainsi que le fichier de description et répondez aux questions suivantes :
     1.  Dans quel répertoire se trouvent les fichiers sources du projet ? Les sources des tests ?
-        > RÉPONDRE ICI
+        > Les fichiers sources du projet se trouvent dans le répertoire : src/main/java
+          Les sources des tests (tests unitaires par exemple avec JUnit) se trouvent dans le répertoire : src/test/java
     1. Quelles sont les coordonnées du projet ?
-        > RÉPONDRE ICI
+        > on trouve les coordonnées du projet dans le fichier pom.xml , elles se définissent par : <groupId>fr.uvsq.cprog</groupId>
+                          <artifactId>mvnjunit</artifactId>
+                          <version>1.0-SNAPSHOT</version>
     1. À quoi sert la propriété `project.build.sourceEncoding` ?
-        > RÉPONDRE ICI
+        > Elle définit l’encodage des fichiers source ce qui permet à Maven de savoir comment lire et compiler les fichiers du projet.
     1. Quelles versions des sources et de la JVM sont utilisés ?
-        > RÉPONDRE ICI
+        > Les versions utilisées sont :
+                       Version des sources (Java source) : 1.7
+                       Version de la JVM cible (bytecode) : 1.7
     1. Quelle version de JUnit est configurée ? À quoi sert la balise `scope` ?
-        > RÉPONDRE ICI
+        > La version configurée est JUnit 4.11 , La balise <scope> avec la valeur test signifie que JUnit ne sera utilisé que pour compiler et exécuter les tests, pas dans le produit final.
     1. À quoi sert la section `pluginManagement` ?
-        > RÉPONDRE ICI
+        > elle sert à verrouiller les versions des plugins pour éviter d’utiliser les valeurs par défaut de Maven
 1.  Modifiez la configuration du projet de la façon suivante :
     1.  fixez la version des sources et des .class pour utiliser la version 17 de Java
     1.  utilisez la dernière version stable de JUnit 4 (cf. [MVNRepository](https://mvnrepository.com/))
 1.  Ajoutez un fichier `.gitignore` adapté aux projets Maven (cf. [A collection of .gitignore templates](https://github.com/github/gitignore)) et ajoutez-y les fichiers et répertoires de votre IDE.
 1.  Quelle commande Maven permet de :
     1.  créer un `jar` du projet ?
-        > RÉPONDRE ICI
+        > mvn package
     1. lancer les tests ?
-        > RÉPONDRE ICI
+        >mvn test
     1. supprimer tous les fichiers issus de la compilation ?
-        > RÉPONDRE ICI
+        > mvn clean
 1.  Ajoutez une classe `ChaineCryptee` et une classe `ChaineCrypteeTest` dans les répertoires et packages appropriés.
     Supprimez les classes d'exemple `App` et `AppTest`.
 1.  Énumérez une liste de cas de tests à réaliser en n'oubliant pas les cas d'erreur.
-    > RÉPONDRE ICI
+    > Liste des cas de tests à réaliser :
+        - Chiffrement simple : "ABC" → "DEF" avec décalage 3
+        - Déchiffrement simple : "DEF" → "ABC" avec décalage 3
+        - Chiffrement avec espace : "A B C"
+        - Déchiffrement avec espace : "C D E"
+        - Décalage > 26 : "XYZ" avec 27 → "YZA"
+        - Décalage nul : "HELLO" → "HELLO"
+        - Chaîne vide : ""
+        - Chaîne null → lancer exception
+        - Caractères invalides "!" → lancer exception
+       - Décalage négatif → modulo 26 ou exception
+
 1.  Pour chaque cas de test,
     1. écrivez le test JUnit correspondant dans la classe de test,
     1. vérifiez qu’il échoue,
@@ -65,7 +81,8 @@ Il pourra éventuellement être nécessaire de [configurer le proxy](http://mave
     1. appliquez un étape de refactoring sur les tests et la classe si nécessaire.
 1.  Comment se comporte votre classe si la chaîne passée au constructeur est `null` ?
 Vous pouvez utiliser le débogueur pour identifier le problème (s'il y a un problème) au niveau de `crypte`.
-    > RÉPONDRE ICI
+    > i la chaîne passée au constructeur est null, la classe lève une exception IllegalArgumentException. Cela empêche le programme de tenter de traiter une chaîne inexistante, ce qui éviterait un NullPointerException moins explicite.
+    
     1. ajoutez un test pour prendre en compte la chaîne `null`,
     1. si nécessaire, modifiez la classe pour faire passer le test
 1. Changez la représentation interne de la classe : seule la chaîne cryptée est stockée (plus la chaîne en clair).
